@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SalesPilot AI - Autonomous Sales Agent SaaS Platform</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Plus Jakarta Sans Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              200: '#bbddfc',
+              300: '#7cc0fa',
+              400: '#389df6',
+              500: '#0e7ee6',
+              600: '#0261be',
+              700: '#034e9a',
+              800: '#07437f',
+              900: '#0c396a',
+              950: '#082449',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    .glow-card {
+      position: relative;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glow-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(14, 126, 230, 0.25), rgba(168, 85, 247, 0.25));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .glow-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(14, 126, 230, 0.4);
+      box-shadow: 0 10px 30px -10px rgba(14, 126, 230, 0.15);
+    }
+    .glow-card:hover::before {
+      opacity: 1;
+    }
+    .mesh-bg {
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(14, 126, 230, 0.12) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.1) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(15, 23, 42, 0.95) 0px, rgba(3, 7, 18, 0.98) 100%);
+    }
+  </style>
+</head>
+<body class="h-full font-sans antialiased text-slate-100 mesh-bg">
+
+  <!-- AUTHENTICATION PAGE (INITIALLY VISIBLE) -->
+  <div id="auth-page" class="min-h-screen flex items-center justify-center px-4 py-12 relative">
+    <div class="absolute top-6 left-6 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 to-purple-500 flex items-center justify-center shadow-lg shadow-brand-500/20">
+        <span class="text-xl font-bold">✈️</span>
+      </div>
+      <span class="font-extrabold text-2xl tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">SalesPilot AI</span>
+    </div>
+
+    <div class="w-full max-w-md bg-slate-900/60 backdrop-blur-xl border border-slate-800 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-48 h-48 bg-brand-500/10 rounded-full blur-3xl -z-10"></div>
+      <div class="absolute bottom-0 left-0 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl -z-10"></div>
+      
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-extrabold text-white tracking-tight">Welcome Back</h2>
+        <p class="text-slate-400 text-sm mt-2">Access your AI-powered sales cockpit</p>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Email Address</label>
+          <input 
+            type="email" 
+            id="login-email"
+            class="w-full bg-slate-950/80 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors" 
+            value="demo@salespilot.ai"
+            required
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Password</label>
+          <input 
+            type="password" 
+            id="login-password"
+            class="w-full bg-slate-950/80 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors" 
+            value="demopassword"
+            required
+          />
+        </div>
+
+        <button 
+          type="submit" 
+          class="w-full bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 text-white font-semibold rounded-xl py-3 px-4 transition-all duration-300 transform hover:scale-[1.01] shadow-lg shadow-brand-500/20 text-sm flex items-center justify-center gap-2"
+        >
+          Sign In
+        </button>
+      </form>
+
+      <div class="relative my-6 text-center">
+        <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-800"></div></div>
+        <span class="relative bg-[#0b101d] px-3 text-xs font-medium text-slate-500">OR</span>
+      </div>
+
+      <button 
+        onclick="handleGoogleOAuthSim()"
+        class="w-full bg-slate-950 border border-slate-850 hover:bg-slate-900 text-white font-medium rounded-xl py-3 px-4 transition-colors text-sm flex items-center justify-center gap-3"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+        </svg>
+        Continue with Google OAuth
+      </button>
+    </div>
+  </div>
+
+  <!-- ONBOARDING PAGE -->
+  <div id="onboarding-page" class="min-h-screen hidden flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-lg bg-slate-900/60 backdrop-blur-xl border border-slate-800 rounded-3xl p-8 shadow-2xl relative">
+      <div class="absolute top-0 right-0 w-36 h-36 bg-brand-500/10 rounded-full blur-3xl"></div>
+      <div class="text-center mb-8">
+        <span class="text-4xl block mb-2">✨</span>
+        <h2 class="text-3xl font-extrabold text-white tracking-tight">Onboarding Wizard</h2>
+        <p class="text-slate-400 text-sm mt-1">Let's set up your SalesPilot AI pilot profile</p>
+      </div>
+
+      <form onsubmit="handleOnboardingSubmit(event)" class="space-y-6">
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Display Name</label>
+          <input 
+            type="text" 
+            id="onboarding-name"
+            class="w-full bg-slate-950/80 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors" 
+            placeholder="Sarah Miller"
+            required
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">System Role</label>
+          <select class="w-full bg-slate-950/80 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-350 focus:outline-none focus:border-brand-500 transition-colors">
+            <option>SaaS Owner / Sales Director</option>
+            <option>Account Executive</option>
+          </select>
+        </div>
+
+        <div class="p-4 bg-slate-950 rounded-2xl border border-slate-900 space-y-2">
+          <span class="text-xs font-bold text-brand-400 uppercase tracking-wide block">Compliance Check</span>
+          <p class="text-[11px] text-slate-450 leading-relaxed">
+            By setting up this agent, you agree to comply with GDPR & CAN-SPAM regulations. Outreach generation is configured with a human-in-the-loop validation model by default.
+          </p>
+        </div>
+
+        <button 
+          type="submit" 
+          class="w-full bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 text-white font-semibold rounded-xl py-3 px-4 transition-all text-sm flex items-center justify-center gap-2"
+        >
+          Initialize Autonomous cockpit
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN COCKPIT DASHBOARD APPS -->
+  <div id="main-app" class="min-h-screen hidden flex">
+    <!-- Sidebar Navigation -->
+    <aside class="w-64 border-r border-slate-900 bg-slate-900/10 backdrop-blur-xl flex flex-col justify-between flex-shrink-0">
+      <div class="p-6">
+        <div class="flex items-center gap-3 mb-8">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-500 to-purple-500 flex items-center justify-center shadow-lg shadow-brand-500/20">
+            <span class="text-white text-base">✈️</span>
+          </div>
+          <span class="font-extrabold text-xl tracking-tight text-white">SalesPilot AI</span>
+        </div>
+
+        <nav class="space-y-1.5">
+          <button 
+            onclick="switchTab('dashboard')"
+            id="tab-dashboard"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all bg-brand-500/10 text-brand-400 border-l-2 border-brand-500"
+          >
+            📊 Dashboard
+          </button>
+
+          <button 
+            onclick="switchTab('discovery')"
+            id="tab-discovery"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-slate-450 hover:bg-slate-900 hover:text-white"
+          >
+            🧭 Lead Discovery
+          </button>
+
+          <button 
+            onclick="switchTab('crm')"
+            id="tab-crm"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-slate-455 hover:bg-slate-900 hover:text-white"
+          >
+            👥 CRM Pipeline
+          </button>
+
+          <button 
+            onclick="switchTab('campaigns')"
+            id="tab-campaigns"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-slate-455 hover:bg-slate-900 hover:text-white"
+          >
+            ✉️ Outreach Engines
+          </button>
+
+          <button 
+            onclick="switchTab('billing')"
+            id="tab-billing"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-slate-455 hover:bg-slate-900 hover:text-white"
+          >
+            💳 Subscriptions
+          </button>
+
+          <button 
+            onclick="switchTab('admin')"
+            id="tab-admin"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-slate-455 hover:bg-slate-900 hover:text-white"
+          >
+            🛡️ Admin Console
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-6 border-t border-slate-900">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold text-slate-350 uppercase" id="avatar-letters">
+            RE
+          </div>
+          <div class="overflow-hidden">
+            <p class="text-xs font-semibold text-white truncate" id="profile-name">Sales Executive</p>
+            <p class="text-[10px] text-slate-500 truncate" id="profile-email">demo@salespilot.ai</p>
+          </div>
+        </div>
+
+        <button 
+          onclick="handleSignOut()"
+          class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-colors"
+        >
+          🚪 Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Panel -->
+    <main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+      <header class="h-16 border-b border-slate-900 flex items-center justify-between px-8 bg-slate-950/50 backdrop-blur">
+        <h1 class="text-lg font-bold text-white capitalize" id="header-title">Dashboard Controls</h1>
+        <div class="flex items-center gap-4">
+          <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 bg-brand-500/15 border border-brand-500/30 text-brand-400 rounded-full" id="plan-badge">
+            Plan: Free
+          </span>
+          <div class="h-4 w-px bg-slate-800"></div>
+          <span class="text-xs font-medium text-slate-450">Active Sandbox Session</span>
+        </div>
+      </header>
+
+      <div class="flex-1 p-8" id="tab-content">
+        
+        <!-- DASHBOARD TAB CONTENT -->
+        <div id="content-dashboard" class="space-y-8 tab-view">
+          <div class="relative rounded-2xl bg-gradient-to-r from-brand-600/15 to-purple-600/10 border border-brand-500/20 p-6 shadow-lg">
+            <div class="flex gap-4">
+              <span class="text-xl">✨</span>
+              <div>
+                <h4 class="font-bold text-sm text-white">AI SalesPilot Insights</h4>
+                <p class="text-xs text-slate-350 leading-relaxed mt-2" id="insights-text">
+                  • Pipeline volume is healthy, showing high lead intake at the discovery stage.<br>
+                  • Outreach conversions have stabilized at 7.5%, indicating high email campaign relevance.<br>
+                  • Suggest scaling LinkedIn outreach to further lower the Client Acquisition Cost (CAC).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Counters -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="glow-card rounded-2xl p-6">
+              <div class="flex justify-between items-start">
+                <span class="text-slate-455 text-xs font-semibold uppercase tracking-wider">MRR</span>
+                <span class="text-brand-400 font-bold">$</span>
+              </div>
+              <h3 class="text-3xl font-extrabold text-white tracking-tight mt-4" id="mrr-counter">$0</h3>
+              <p class="text-[10px] text-slate-500 mt-2">Update subscription plan to increment</p>
+            </div>
+
+            <div class="glow-card rounded-2xl p-6">
+              <div class="flex justify-between items-start">
+                <span class="text-slate-455 text-xs font-semibold uppercase tracking-wider">Leads Found</span>
+                <span class="text-emerald-400 font-bold">✓</span>
+              </div>
+              <h3 class="text-3xl font-extrabold text-white tracking-tight mt-4" id="leads-counter">3</h3>
+              <p class="text-[10px] text-slate-500 mt-2">Across configured campaigns</p>
+            </div>
+
+            <div class="glow-card rounded-2xl p-6">
+              <div class="flex justify-between items-start">
+                <span class="text-slate-455 text-xs font-semibold uppercase tracking-wider">Outbound Comms</span>
+                <span class="text-purple-400 font-bold">✉️</span>
+              </div>
+              <h3 class="text-3xl font-extrabold text-white tracking-tight mt-4" id="outbound-counter">2</h3>
+              <p class="text-[10px] text-slate-500 mt-2">Emails & LinkedIn pitches sent</p>
+            </div>
+
+            <div class="glow-card rounded-2xl p-6">
+              <div class="flex justify-between items-start">
+                <span class="text-slate-455 text-xs font-semibold uppercase tracking-wider">Conversion Rate</span>
+                <span class="text-yellow-400 font-bold">⚡</span>
+              </div>
+              <h3 class="text-3xl font-extrabold text-white tracking-tight mt-4">33.3%</h3>
+              <p class="text-[10px] text-slate-500 mt-2">Discovered to meeting ratio</p>
+            </div>
+          </div>
+
+          <!-- Charts and visual cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="glow-card rounded-2xl p-6">
+              <h3 class="font-bold text-sm text-white mb-6">AI Discovery Pipeline Funnel</h3>
+              <div class="space-y-4" id="funnel-container">
+                <!-- Funnel items will render dynamically -->
+              </div>
+            </div>
+
+            <div class="glow-card rounded-2xl p-6 flex flex-col justify-between">
+              <div>
+                <h3 className="font-bold text-sm text-white mb-2">Estimated Customer Lifetime Value</h3>
+                <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                  AI is estimating contract values and calculating churn probabilities based on pipeline activity.
+                </p>
+              </div>
+              
+              <div class="bg-slate-950/60 border border-slate-900 rounded-xl p-4 space-y-3">
+                <div class="flex justify-between items-center text-xs">
+                  <span class="text-slate-450">Client Acquisition Cost (CAC)</span>
+                  <span class="font-bold text-slate-200" id="cac-val">$116.67</span>
+                </div>
+                <div class="flex justify-between items-center text-xs">
+                  <span class="text-slate-450">Churn Risk Prediction</span>
+                  <span class="font-bold text-yellow-400">Low (9.5%)</span>
+                </div>
+                <div class="flex justify-between items-center text-xs">
+                  <span class="text-slate-450">LTV Recommendation</span>
+                  <span class="font-bold text-brand-400">Upgrade user tier by 15%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEAD DISCOVERY TAB CONTENT -->
+        <div id="content-discovery" class="space-y-8 tab-view hidden">
+          <div class="glow-card rounded-2xl p-6">
+            <h3 class="font-bold text-sm text-white mb-1">Search Parameters</h3>
+            <p class="text-xs text-slate-400 mb-6">Specify the criteria for the Lead Discovery Agent to query, scrape, and evaluate.</p>
+            
+            <form onsubmit="handleDiscovery(event)" class="grid grid-cols-1 md:grid-cols-4 gap-6">
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">Industry</label>
+                <input 
+                  type="text" 
+                  id="disc-industry"
+                  class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500" 
+                  value="Healthcare SaaS"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">Location</label>
+                <input 
+                  type="text" 
+                  id="disc-location"
+                  class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500" 
+                  value="Austin, TX"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">Company Size</label>
+                <input 
+                  type="text" 
+                  id="disc-size"
+                  class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500" 
+                  value="11-50"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">Tech Stack</label>
+                <input 
+                  type="text" 
+                  id="disc-tech"
+                  class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500" 
+                  value="Next.js, Python, Postgres"
+                />
+              </div>
+
+              <div class="md:col-span-4 flex justify-end">
+                <button 
+                  type="submit" 
+                  id="disc-btn"
+                  class="bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs px-6 py-3 rounded-xl transition-all flex items-center gap-2"
+                >
+                  Launch Discovery Agent
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Leads table -->
+          <div class="glow-card rounded-2xl overflow-hidden">
+            <div class="p-6 border-b border-slate-900">
+              <h3 class="font-bold text-sm text-white">Discovered Leads</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-950/40 text-[10px] text-slate-400 uppercase font-bold border-b border-slate-900">
+                    <th class="px-6 py-4">Company</th>
+                    <th class="px-6 py-4">Contact</th>
+                    <th class="px-6 py-4">Industry / Location</th>
+                    <th class="px-6 py-4">Tech Stack</th>
+                    <th class="px-6 py-4 text-center">Fit Score</th>
+                    <th class="px-6 py-4 text-center">Intent Score</th>
+                    <th class="px-6 py-4">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="leads-table-body" class="divide-y divide-slate-900/60 text-xs text-slate-350">
+                  <!-- Dynamic rows will render here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- CRM PIPELINE TAB CONTENT -->
+        <div id="content-crm" class="space-y-8 tab-view hidden">
+          <!-- Kanban Pipeline -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="pipeline-board">
+            <!-- Columns render dynamically -->
+          </div>
+        </div>
+
+        <!-- CAMPAIGNS TAB CONTENT -->
+        <div id="content-campaigns" class="grid grid-cols-1 md:grid-cols-3 gap-8 tab-view hidden">
+          <div class="space-y-8">
+            <div class="glow-card rounded-2xl p-6">
+              <h3 class="font-bold text-sm text-white mb-1">Create Campaign</h3>
+              <p class="text-xs text-slate-400 mb-6">Build templates for cold outbound emails.</p>
+
+              <form onsubmit="handleCreateCampaign(event)" class="space-y-4">
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-400 mb-2">Campaign Name</label>
+                  <input 
+                    type="text" 
+                    id="camp-name"
+                    class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none" 
+                    value="Q2 Healthcare Automation Campaign"
+                    required
+                  />
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-400 mb-2">Subject Template</label>
+                  <input 
+                    type="text" 
+                    id="camp-subject"
+                    class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none" 
+                    value="Workflow query regarding {{company_name}}'s stack"
+                    required
+                  />
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-400 mb-2">Body Template</label>
+                  <textarea 
+                    rows="4"
+                    id="camp-body"
+                    class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none" 
+                    required
+                  >Hi {{contact_name}},
+
+I saw that you lead operations at {{company_name}} and utilize a tech pipeline running {{tech_stack}}.
+
+Would you be open to a 10 minute check next Tuesday?</textarea>
+                </div>
+                <button type="submit" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs py-2.5 rounded-xl transition-all">Create Campaign</button>
+              </form>
+            </div>
+
+            <div class="glow-card rounded-2xl p-6">
+              <h3 class="font-bold text-sm text-white mb-4">Active Campaigns</h3>
+              <div class="space-y-2" id="campaigns-list-container">
+                <!-- Campaigns render dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-2 space-y-8">
+            <div class="glow-card rounded-2xl p-6">
+              <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+                <div>
+                  <h3 class="font-bold text-sm text-white" id="active-camp-title">Outbound Pitch Generation</h3>
+                  <p class="text-xs text-slate-400 mt-1">Approve or reject AI-generated cold email drafts.</p>
+                </div>
+                <button 
+                  onclick="generateOutreachDrafts()" 
+                  class="bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all flex items-center gap-1.5"
+                >
+                  ✨ Generate Outreach Drafts
+                </button>
+              </div>
+
+              <div class="space-y-4" id="messages-container">
+                <!-- Messages render dynamically -->
+              </div>
+            </div>
+
+            <!-- Inbound Simulator -->
+            <div class="glow-card rounded-2xl p-6">
+              <h3 class="font-bold text-sm text-white mb-1">Simulate Prospect Reply (AI Agent Sandbox)</h3>
+              <p class="text-xs text-slate-400 mb-6">Test the Follow-up Agent automatically classifying sentiment, analyzing intent, and drafting follow-ups.</p>
+              
+              <form onsubmit="handleReplySimulation(event)" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-[10px] uppercase font-bold text-slate-400 mb-2">Select Lead to Reply</label>
+                    <select 
+                      class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-350 focus:outline-none"
+                      id="sim-lead-select"
+                      required
+                    >
+                      <!-- Populated dynamically -->
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] uppercase font-bold text-slate-400 mb-2">Simulation Preset</label>
+                    <select 
+                      class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-350 focus:outline-none"
+                      onchange="setPresetText(this.value)"
+                    >
+                      <option value="This sounds interesting. Let's schedule a call this Friday at 2 PM to look at a demo and discuss enterprise pricing.">High Intent (Escalate)</option>
+                      <option value="I'm not interested in this right now. Please unsubscribe us from all your email lists.">Negative Intent (Opt-out)</option>
+                      <option value="What is the monthly fee for smaller teams of 5-10 users? We use Next.js and Python.">Neutral Inquiry (Auto-response)</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase font-bold text-slate-400 mb-2">Email Body</label>
+                  <textarea 
+                    rows="3"
+                    id="sim-text"
+                    class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none"
+                    required
+                  >This sounds interesting. Let's schedule a call this Friday at 2 PM to look at a demo and discuss enterprise pricing.</textarea>
+                </div>
+                <button type="submit" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs py-2.5 rounded-xl transition-all">
+                  Inject Simulated Reply Email
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- BILLING TAB CONTENT -->
+        <div id="content-billing" class="space-y-8 max-w-4xl mx-auto tab-view hidden">
+          <div class="text-center space-y-2">
+            <h3 class="text-3xl font-extrabold text-white tracking-tight">SaaS Subscription Desk</h3>
+            <p class="text-xs text-slate-400">Unlock autonomous AI limits, premium models, and multi-channel outbound scaling.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
+            <div class="glow-card rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden border-slate-850">
+              <div>
+                <span class="text-xs uppercase font-bold tracking-wider text-slate-500">Starter</span>
+                <h3 class="text-3xl font-extrabold text-white tracking-tight mt-4">$49<span class="text-xs font-semibold text-slate-505">/mo</span></h3>
+                <p class="text-[11px] text-slate-400 mt-2">Best for early founders automating discovery</p>
+                
+                <ul class="space-y-3 mt-6 text-xs text-slate-350">
+                  <li class="flex items-center gap-2">✓ 100 Autonomous discoveries/mo</li>
+                  <li class="flex items-center gap-2">✓ Single active campaign</li>
+                  <li class="flex items-center gap-2">✓ Email-only channel integrations</li>
+                </ul>
+              </div>
+              <button onclick="upgradePlan('Starter')" class="w-full bg-slate-900 border border-slate-800 hover:bg-slate-850 text-white text-xs font-bold py-3 px-4 rounded-xl mt-8 transition-all">Subscribe Starter</button>
+            </div>
+
+            <div class="glow-card rounded-2xl p-6 flex flex-col justify-between border-brand-500/30 shadow-lg shadow-brand-500/5 relative overflow-hidden">
+              <div class="absolute top-0 right-0 bg-brand-500 text-white font-bold text-[8px] uppercase tracking-wider px-3 py-1 rounded-bl">Popular</div>
+              <div>
+                <span class="text-xs uppercase font-bold tracking-wider text-brand-400">Professional</span>
+                <h3 class="text-3xl font-extrabold text-white tracking-tight mt-4">$149<span class="text-xs font-semibold text-slate-505">/mo</span></h3>
+                <p class="text-[11px] text-slate-400 mt-2">For growing sales teams optimizing CRM</p>
+                
+                <ul class="space-y-3 mt-6 text-xs text-slate-350">
+                  <li class="flex items-center gap-2">✓ 1,500 Lead discoveries/mo</li>
+                  <li class="flex items-center gap-2">✓ Unlimited outbound campaigns</li>
+                  <li class="flex items-center gap-2">✓ Email & LinkedIn multi-channels</li>
+                  <li class="flex items-center gap-2">✓ Churn risk AI diagnostics</li>
+                </ul>
+              </div>
+              <button onclick="upgradePlan('Professional')" class="w-full bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 text-white text-xs font-bold py-3 px-4 rounded-xl mt-8 transition-all shadow-lg shadow-brand-500/20">Subscribe Pro</button>
+            </div>
+
+            <div class="glow-card rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden border-slate-850">
+              <div>
+                <span class="text-xs uppercase font-bold tracking-wider text-slate-500">Enterprise</span>
+                <h3 class="text-3xl font-extrabold text-white tracking-tight mt-4">$499<span class="text-xs font-semibold text-slate-505">/mo</span></h3>
+                <p class="text-[11px] text-slate-400 mt-2">Dedicated nodes and bespoke custom AI rules</p>
+                
+                <ul class="space-y-3 mt-6 text-xs text-slate-350">
+                  <li class="flex items-center gap-2">✓ Unlimited autonomous credits</li>
+                  <li class="flex items-center gap-2">✓ Dedicated Gemini models fine-tuning</li>
+                  <li class="flex items-center gap-2">✓ Multi-seat login permissions</li>
+                  <li class="flex items-center gap-2">✓ Custom calendar booking integrations</li>
+                </ul>
+              </div>
+              <button onclick="upgradePlan('Enterprise')" class="w-full bg-slate-900 border border-slate-800 hover:bg-slate-850 text-white text-xs font-bold py-3 px-4 rounded-xl mt-8 transition-all">Subscribe Enterprise</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB CONTENT -->
+        <div id="content-admin" class="space-y-8 tab-view hidden">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="glow-card rounded-2xl p-6">
+              <h3 class="font-bold text-sm text-white mb-6">System Health Status</h3>
+              <div class="space-y-4">
+                <div class="flex justify-between items-center text-xs pb-3 border-b border-slate-900/60">
+                  <span class="text-slate-450">Database Node</span>
+                  <span class="font-bold text-emerald-400">Healthy</span>
+                </div>
+                <div class="flex justify-between items-center text-xs pb-3 border-b border-slate-900/60">
+                  <span class="text-slate-450">Orchestrator Backend</span>
+                  <span class="font-bold text-emerald-400">Available</span>
+                </div>
+                <div class="flex justify-between items-center text-xs">
+                  <span class="text-slate-455">Redis Queue Cache</span>
+                  <span class="font-bold text-brand-400">Connected (Sandbox Bypass)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="glow-card rounded-2xl p-6 flex flex-col justify-between">
+              <h3 class="font-bold text-sm text-white mb-6">Platform Subscription Revenue</h3>
+              <div class="bg-slate-950/60 border border-slate-900 rounded-xl p-4 space-y-3">
+                <div class="flex justify-between items-center text-xs">
+                  <span class="text-slate-400">Total Active Subscriptions</span>
+                  <span class="font-bold text-slate-200" id="admin-subs-count">0 subscribers</span>
+                </div>
+                <div class="flex justify-between items-center text-xs font-bold text-emerald-400 pt-3 border-t border-slate-900">
+                  <span>Cumulative Platform MRR</span>
+                  <span id="admin-mrr-val">$0 / month</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Audit Logs -->
+          <div class="glow-card rounded-2xl overflow-hidden">
+            <div class="p-6 border-b border-slate-900">
+              <h3 class="font-bold text-sm text-white">System Security Audit Logs</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-950/40 text-[10px] text-slate-400 uppercase font-bold border-b border-slate-900">
+                    <th class="px-6 py-4">Timestamp</th>
+                    <th class="px-6 py-4">User</th>
+                    <th class="px-6 py-4">Action</th>
+                    <th class="px-6 py-4">Description</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-logs-body" class="divide-y divide-slate-900/60 text-slate-350">
+                  <!-- Dynamic logs render here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // In-memory Database / States for Mock Sandbox
+    let currentUser = null;
+    let activeTab = 'dashboard';
+    let currentPlan = 'Free';
+    let mrr = 0;
+    
+    let leads = [
+      {
+        id: 1,
+        company_name: "Apex Healthcare solutions",
+        website: "www.apexhealthsol.com",
+        contact_name: "Emma Chen",
+        contact_email: "emma.chen@apexhealthsol.com",
+        industry: "Healthcare SaaS",
+        location: "Austin, TX",
+        tech_stack: "Next.js, Tailwind, Python, Postgres",
+        lead_score: 94,
+        intent_score: 91,
+        status: "replied"
+      },
+      {
+        id: 2,
+        company_name: "Medisync Networks",
+        website: "www.medisyncnet.io",
+        contact_name: "David Smith",
+        contact_email: "d.smith@medisyncnet.io",
+        industry: "Healthcare SaaS",
+        location: "Austin, TX",
+        tech_stack: "React, AWS, Node, Postgres",
+        lead_score: 82,
+        intent_score: 79,
+        status: "contacted"
+      },
+      {
+        id: 3,
+        company_name: "CareVantage Tech",
+        website: "www.carevantage.org",
+        contact_name: "Sarah Miller",
+        contact_email: "s.miller@carevantage.org",
+        industry: "Healthcare SaaS",
+        location: "Houston, TX",
+        tech_stack: "Vite, React, Python, sqlite",
+        lead_score: 68,
+        intent_score: 65,
+        status: "discovered"
+      }
+    ];
+
+    let campaigns = [
+      {
+        id: 1,
+        name: "Q2 Healthcare Automation Campaign",
+        subject: "Workflow query regarding {{company_name}}'s stack",
+        body: "Hi {{contact_name}},\n\nI saw that you lead operations at {{company_name}} and utilize a tech pipeline running {{tech_stack}}.\n\nWould you be open to a 10 minute check next Tuesday?",
+        status: "active"
+      }
+    ];
+
+    let messages = [
+      {
+        id: 1,
+        lead_name: "Emma Chen",
+        company: "Apex Healthcare solutions",
+        content: "Subject: Workflow query regarding Apex Healthcare solutions's stack\n\nHi Emma,\n\nI saw that you lead operations at Apex Healthcare solutions and utilize a tech pipeline running Next.js, Tailwind, Python, Postgres.\n\nWould you be open to a 10 minute check next Tuesday?",
+        status: "sent",
+        channel: "email"
+      },
+      {
+        id: 2,
+        lead_name: "David Smith",
+        company: "Medisync Networks",
+        content: "Subject: Workflow query regarding Medisync Networks's stack\n\nHi David,\n\nI saw that you lead operations at Medisync Networks and utilize a tech pipeline running React, AWS, Node, Postgres.\n\nWould you be open to a 10 minute check next Tuesday?",
+        status: "sent",
+        channel: "email"
+      }
+    ];
+
+    let auditLogs = [
+      { timestamp: new Date(Date.now() - 3600000).toISOString(), user: "demo@salespilot.ai", action: "login", desc: "User authenticated via Google credentials" },
+      { timestamp: new Date(Date.now() - 1800000).toISOString(), user: "demo@salespilot.ai", action: "campaign_created", desc: "Outbound campaign Q2 Healthcare Automation created" }
+    ];
+
+    // Lifecycle triggers
+    function updateUI() {
+      // Counters
+      document.getElementById('mrr-counter').innerText = `$${mrr}`;
+      document.getElementById('leads-counter').innerText = leads.length;
+      document.getElementById('outbound-counter').innerText = messages.filter(m => m.status === 'sent').length;
+      document.getElementById('cac-val').innerText = leads.length === 0 ? '$0' : `$${(350 / leads.length).toFixed(2)}`;
+      
+      // Badges
+      document.getElementById('plan-badge').innerText = `Plan: ${currentPlan}`;
+      
+      // Admin MRR
+      document.getElementById('admin-subs-count').innerText = currentPlan === 'Free' ? '0 subscribers' : '1 subscriber';
+      document.getElementById('admin-mrr-val').innerText = `$${mrr} / month`;
+
+      // Funnel chart calculations
+      let stages = ["discovered", "qualified", "contacted", "replied", "meeting_scheduled", "converted", "lost"];
+      let funnelHTML = '';
+      stages.forEach(st => {
+        let count = leads.filter(l => l.status === st).length;
+        let maxVal = Math.max(...stages.map(s => leads.filter(l => l.status === s).length)) || 1;
+        let percentage = (count / maxVal) * 100;
+        funnelHTML += `
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <span class="font-medium text-slate-350 capitalize">${st.replace('_', ' ')}</span>
+              <span class="font-bold text-slate-50">${count} leads</span>
+            </div>
+            <div class="h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-900">
+              <div class="h-full bg-gradient-to-r from-brand-600 to-purple-500 rounded-full transition-all duration-500" style="width: ${percentage}%"></div>
+            </div>
+          </div>
+        `;
+      });
+      document.getElementById('funnel-container').innerHTML = funnelHTML;
+
+      // Leads List
+      let leadsHTML = '';
+      leads.forEach(l => {
+        let techBadges = l.tech_stack.split(',').map(t => `<span class="bg-slate-950 text-[9px] font-semibold text-slate-400 border border-slate-900 px-1.5 py-0.5 rounded-md">${t.trim()}</span>`).join(' ');
+        leadsHTML += `
+          <tr class="hover:bg-slate-900/35 transition-colors border-b border-slate-900/60">
+            <td class="px-6 py-4">
+              <div class="font-bold text-slate-200">${l.company_name}</div>
+              <div class="text-[10px] text-slate-500">${l.website}</div>
+            </td>
+            <td class="px-6 py-4">
+              <div class="font-medium text-slate-350">${l.contact_name}</div>
+              <div class="text-[10px] text-slate-500">${l.contact_email}</div>
+            </td>
+            <td class="px-6 py-4">
+              <div>${l.industry}</div>
+              <div class="text-[10px] text-slate-500">${l.location}</div>
+            </td>
+            <td class="px-6 py-4">
+              <div class="flex flex-wrap gap-1 max-w-xs">${techBadges}</div>
+            </td>
+            <td class="px-6 py-4 text-center">
+              <span class="font-bold text-xs ${l.lead_score >= 80 ? 'text-emerald-400' : 'text-yellow-400'}">${l.lead_score}/100</span>
+            </td>
+            <td class="px-6 py-4 text-center">
+              <span class="font-bold text-xs ${l.intent_score >= 80 ? 'text-purple-400' : 'text-yellow-400'}">${l.intent_score}/100</span>
+            </td>
+            <td class="px-6 py-4">
+              <span class="px-2 py-0.5 rounded-full text-[9px] uppercase font-bold bg-slate-950 border border-slate-900 text-slate-300">${l.status.replace('_', ' ')}</span>
+            </td>
+          </tr>
+        `;
+      });
+      document.getElementById('leads-table-body').innerHTML = leadsHTML || `<tr><td colspan="7" class="px-6 py-8 text-center text-slate-500 font-medium">No leads matching search. Run discovery!</td></tr>`;
+
+      // CRM Kanban Board
+      let pipelineBoard = '';
+      let crmStages = ["discovered", "contacted", "replied", "meeting_scheduled"];
+      crmStages.forEach(st => {
+        let leadsInStage = leads.filter(l => l.status === st);
+        let cards = '';
+        leadsInStage.forEach(l => {
+          let demoBtn = st === 'replied' ? `<button onclick="bookDemo(${l.id})" class="bg-brand-600/15 border border-brand-500/30 text-brand-400 hover:bg-brand-600 hover:text-white px-2 py-0.5 rounded text-[9px] font-bold transition-all">Book Demo</button>` : '';
+          cards += `
+            <div class="bg-slate-950/80 hover:bg-slate-950 border border-slate-900 hover:border-slate-800 rounded-xl p-4 space-y-3 transition-colors shadow-sm">
+              <div class="flex justify-between items-start gap-2">
+                <span class="font-bold text-xs text-slate-200 block truncate">${l.company_name}</span>
+                <span class="text-[9px] font-bold text-brand-400 bg-brand-500/10 border border-brand-500/20 px-1.5 py-0.5 rounded">Sc: ${l.lead_score}</span>
+              </div>
+              <p class="text-[10px] text-slate-500 truncate">${l.contact_name}</p>
+              <div class="flex justify-between items-center text-[10px] pt-2 border-t border-slate-900 flex-wrap gap-2">
+                <span class="text-slate-400">${l.location}</span>
+                ${demoBtn}
+              </div>
+            </div>
+          `;
+        });
+        pipelineBoard += `
+          <div class="bg-slate-900/40 rounded-2xl border border-slate-900 flex flex-col h-[550px] overflow-hidden">
+            <div class="p-4 border-b border-slate-900 bg-slate-900/20 flex justify-between items-center flex-shrink-0">
+              <span class="font-bold text-xs uppercase text-slate-350">${st.replace('_', ' ')}</span>
+              <span class="text-[10px] bg-slate-950 border border-slate-900 px-2 py-0.5 rounded-full font-bold text-slate-400">${leadsInStage.length}</span>
+            </div>
+            <div class="flex-1 overflow-y-auto p-4 space-y-3">
+              ${cards || '<div class="text-center text-slate-600 text-xs py-12">Empty</div>'}
+            </div>
+          </div>
+        `;
+      });
+      document.getElementById('pipeline-board').innerHTML = pipelineBoard;
+
+      // Campaigns active list
+      let campsList = '';
+      campaigns.forEach(c => {
+        campsList += `
+          <button class="w-full flex justify-between items-center p-3 rounded-xl text-xs text-left border bg-brand-500/10 border-brand-500/40 text-brand-400 font-semibold">
+            <span>${c.name}</span>
+            <span class="px-1.5 py-0.5 rounded text-[8px] font-bold uppercase bg-slate-900 border border-slate-800">${c.status}</span>
+          </button>
+        `;
+      });
+      document.getElementById('campaigns-list-container').innerHTML = campsList;
+
+      // Outreach Messages
+      let msgsHTML = '';
+      messages.forEach(m => {
+        let actions = m.status === 'pending_approval' ? `
+          <div class="flex justify-end gap-2 text-xs font-semibold">
+            <button onclick="approveMsg(${m.id})" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-1.5 rounded-lg transition-colors flex items-center gap-1">✓ Approve & Send</button>
+            <button onclick="rejectMsg(${m.id})" class="bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 px-3.5 py-1.5 rounded-lg transition-colors flex items-center gap-1">✗ Reject</button>
+          </div>
+        ` : '';
+        msgsHTML += `
+          <div class="bg-slate-950 border border-slate-900 rounded-xl p-5 space-y-4">
+            <div class="flex justify-between items-center text-xs flex-wrap gap-2">
+              <span class="font-semibold text-slate-350">Prospect: <span class="text-white">${m.lead_name}</span></span>
+              <span class="uppercase text-[9px] font-bold px-2 py-0.5 rounded bg-slate-900 border border-slate-850 ${m.status === 'sent' ? 'text-emerald-400' : 'text-yellow-400'}">${m.status.replace('_', ' ')}</span>
+            </div>
+            <pre class="text-xs text-slate-300 bg-slate-900/30 p-3 rounded-lg border border-slate-900/60 font-mono whitespace-pre-wrap leading-relaxed">${m.content}</pre>
+            ${actions}
+          </div>
+        `;
+      });
+      document.getElementById('messages-container').innerHTML = msgsHTML || `<div class="text-center text-slate-500 py-12 text-xs">No email drafts generated. Click button above to execute Outreach Agent.</div>`;
+
+      // Sim Select Dropdown
+      let selectOptions = '<option value="">-- Choose lead --</option>';
+      leads.forEach(l => {
+        selectOptions += `<option value="${l.id}">${l.company_name} (${l.contact_name})</option>`;
+      });
+      document.getElementById('sim-lead-select').innerHTML = selectOptions;
+
+      // Audit Logs Table
+      let logsHTML = '';
+      auditLogs.forEach(log => {
+        logsHTML += `
+          <tr class="hover:bg-slate-900/35 border-b border-slate-900/40">
+            <td class="px-6 py-4 text-[10px] text-slate-500">${new Date(log.timestamp).toLocaleString()}</td>
+            <td class="px-6 py-4 font-semibold text-slate-200">${log.user}</td>
+            <td class="px-6 py-4">
+              <span class="px-2 py-0.5 rounded-full text-[9px] uppercase font-bold bg-slate-950 border border-slate-900 text-yellow-400">${log.action}</span>
+            </td>
+            <td class="px-6 py-4 font-mono text-[10px] text-slate-400">${log.desc}</td>
+          </tr>
+        `;
+      });
+      document.getElementById('audit-logs-body').innerHTML = logsHTML;
+    }
+
+    // Logic handlers
+    function handleLogin(e) {
+      e.preventDefault();
+      let emailVal = document.getElementById('login-email').value;
+      currentUser = { email: emailVal, name: 'Sales Rep' };
+      
+      document.getElementById('auth-page').classList.add('hidden');
+      document.getElementById('onboarding-page').classList.remove('hidden');
+      document.getElementById('onboarding-name').value = 'Sarah Miller';
+    }
+
+    function handleGoogleOAuthSim() {
+      currentUser = { email: 'google_user@salespilot.ai', name: 'Google User' };
+      document.getElementById('auth-page').classList.add('hidden');
+      document.getElementById('onboarding-page').classList.remove('hidden');
+      document.getElementById('onboarding-name').value = 'Sarah Miller';
+    }
+
+    function handleOnboardingSubmit(e) {
+      e.preventDefault();
+      currentUser.name = document.getElementById('onboarding-name').value;
+      
+      document.getElementById('profile-name').innerText = currentUser.name;
+      document.getElementById('profile-email').innerText = currentUser.email;
+      document.getElementById('avatar-letters').innerText = currentUser.name.substring(0,2).toUpperCase();
+      
+      document.getElementById('onboarding-page').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+      
+      updateUI();
+    }
+
+    function switchTab(tabId) {
+      activeTab = tabId;
+      document.getElementById('header-title').innerText = `${tabId} Controls`;
+      
+      // Update sidebar styling
+      let navButtons = document.querySelectorAll('nav button');
+      navButtons.forEach(btn => {
+        btn.className = "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-slate-450 hover:bg-slate-900 hover:text-white";
+      });
+      
+      document.getElementById(`tab-${tabId}`).className = "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all bg-brand-500/10 text-brand-400 border-l-2 border-brand-500";
+      
+      // Update tabs visibility
+      let views = document.querySelectorAll('.tab-view');
+      views.forEach(v => v.classList.add('hidden'));
+      document.getElementById(`content-${tabId}`).classList.remove('hidden');
+    }
+
+    function handleDiscovery(e) {
+      e.preventDefault();
+      let btn = document.getElementById('disc-btn');
+      btn.innerText = "Analyzing target stack...";
+      btn.disabled = true;
+      
+      setTimeout(() => {
+        let industry = document.getElementById('disc-industry').value;
+        let location = document.getElementById('disc-location').value;
+        let tech = document.getElementById('disc-tech').value;
+        
+        let newLeads = [
+          {
+            id: Date.now() + 1,
+            company_name: "BioHealth Innovations",
+            website: "www.biohealthinnov.com",
+            contact_name: "Marcus Chen",
+            contact_email: "m.chen@biohealthinnov.com",
+            industry: industry,
+            location: location,
+            tech_stack: tech + ", AWS, PostgreSQL",
+            lead_score: 89,
+            intent_score: 87,
+            status: "discovered"
+          },
+          {
+            id: Date.now() + 2,
+            company_name: "Austin Clinical Care",
+            website: "www.austinclinicalcare.org",
+            contact_name: "Emma Miller",
+            contact_email: "emma@austinclinicalcare.org",
+            industry: industry,
+            location: location,
+            tech_stack: tech + ", Next.js, Redis",
+            lead_score: 76,
+            intent_score: 72,
+            status: "discovered"
+          }
+        ];
+        
+        leads = [...newLeads, ...leads];
+        
+        auditLogs.unshift({
+          timestamp: new Date().toISOString(),
+          user: currentUser.email,
+          action: "lead_discovery",
+          desc: `Discovery run for ${industry} in ${location}. 2 leads saved.`
+        });
+        
+        btn.innerText = "Launch Discovery Agent";
+        btn.disabled = false;
+        
+        updateUI();
+        alert("AI agents successfully finished discovery crawl and scraped 2 matching leads!");
+      }, 1500);
+    }
+
+    function handleCreateCampaign(e) {
+      e.preventDefault();
+      let name = document.getElementById('camp-name').value;
+      let subject = document.getElementById('camp-subject').value;
+      let body = document.getElementById('camp-body').value;
+      
+      campaigns.push({
+        id: Date.now(),
+        name,
+        subject,
+        body,
+        status: "active"
+      });
+      
+      auditLogs.unshift({
+        timestamp: new Date().toISOString(),
+        user: currentUser.email,
+        action: "campaign_created",
+        desc: `Campaign created: ${name}`
+      });
+      
+      updateUI();
+      alert("New outreach campaign template compiled!");
+    }
+
+    function generateOutreachDrafts() {
+      // Find leads that need outreach
+      let targetLeads = leads.filter(l => l.status === 'discovered');
+      if (targetLeads.length === 0) {
+        alert("All leads have already received outreach!");
+        return;
+      }
+      
+      targetLeads.forEach(l => {
+        let emailBody = campaigns[0].body
+          .replace("{{contact_name}}", l.contact_name.split(' ')[0])
+          .replace("{{company_name}}", l.company_name)
+          .replace("{{tech_stack}}", l.tech_stack);
+        let subject = campaigns[0].subject.replace("{{company_name}}", l.company_name);
+        
+        messages.unshift({
+          id: Date.now() + Math.random(),
+          lead_name: l.contact_name,
+          company: l.company_name,
+          content: `Subject: ${subject}\n\n${emailBody}`,
+          status: "pending_approval",
+          channel: "email"
+        });
+      });
+      
+      updateUI();
+      alert(`AI Agent generated ${targetLeads.length} customized cold emails in 'pending_approval' state.`);
+    }
+
+    function approveMsg(msgId) {
+      let msg = messages.find(m => m.id === msgId);
+      if (msg) {
+        msg.status = 'sent';
+        let lead = leads.find(l => l.contact_name === msg.lead_name);
+        if (lead) {
+          lead.status = 'contacted';
+        }
+        
+        auditLogs.unshift({
+          timestamp: new Date().toISOString(),
+          user: currentUser.email,
+          action: "outbound_sent",
+          desc: `Outreach approved and sent to ${msg.lead_name} (${msg.company})`
+        });
+        
+        updateUI();
+      }
+    }
+
+    function rejectMsg(msgId) {
+      messages = messages.filter(m => m.id !== msgId);
+      updateUI();
+    }
+
+    function setPresetText(val) {
+      document.getElementById('sim-text').value = val;
+    }
+
+    function handleReplySimulation(e) {
+      e.preventDefault();
+      let select = document.getElementById('sim-lead-select');
+      let leadId = select.value;
+      if (!leadId) {
+        alert("Please select a lead to simulate replies!");
+        return;
+      }
+      
+      let replyText = document.getElementById('sim-text').value;
+      let lead = leads.find(l => l.id == leadId);
+      
+      if (lead) {
+        lead.status = 'replied';
+        
+        // Analyze simulated text
+        let isPositive = replyText.toLowerCase().includes('schedule') || replyText.toLowerCase().includes('demo') || replyText.toLowerCase().includes('price');
+        let isOptOut = replyText.toLowerCase().includes('unsubscribe') || replyText.toLowerCase().includes('not interested');
+        
+        let aiFollowUp = "";
+        if (isPositive) {
+          lead.status = 'meeting_scheduled';
+          aiFollowUp = `Subject: Re: demo booking\n\nHi ${lead.contact_name.split(' ')[0]},\n\nFantastic! I've automatically reserved Friday at 2 PM for our demonstration. Looking forward to showing you the system!`;
+        } else if (isOptOut) {
+          lead.status = 'lost';
+          aiFollowUp = `(System: Auto-opt out registered. Conversation archived.)`;
+        } else {
+          aiFollowUp = `Subject: Re: pricing inquiry\n\nHi ${lead.contact_name.split(' ')[0]},\n\nThanks for reaching out! Our pricing plans start at $49/mo. Let me know if you would like me to book a demo call.`;
+        }
+        
+        if (!isOptOut) {
+          messages.unshift({
+            id: Date.now(),
+            lead_name: lead.contact_name,
+            company: lead.company_name,
+            content: aiFollowUp,
+            status: "pending_approval",
+            channel: "email"
+          });
+        }
+        
+        auditLogs.unshift({
+          timestamp: new Date().toISOString(),
+          user: currentUser.email,
+          action: "inbound_reply",
+          desc: `Simulated response from ${lead.contact_name}: "${replyText.substring(0, 45)}..."`
+        });
+        
+        updateUI();
+        alert(`Prospect response simulated!\nLead CRM status updated to: ${lead.status.replace('_', ' ')}.`);
+      }
+    }
+
+    function bookDemo(leadId) {
+      let lead = leads.find(l => l.id == leadId);
+      if (lead) {
+        lead.status = 'meeting_scheduled';
+        
+        auditLogs.unshift({
+          timestamp: new Date().toISOString(),
+          user: currentUser.email,
+          action: "meeting_booked",
+          desc: `Demo meeting scheduled with ${lead.contact_name} (${lead.company_name})`
+        });
+        
+        updateUI();
+        alert(`Demo slot reserved on calendar and confirmation invite sent to ${lead.contact_email}!`);
+      }
+    }
+
+    function upgradePlan(plan) {
+      currentPlan = plan;
+      if (plan === 'Starter') {
+        mrr = 49;
+      } else if (plan === 'Professional') {
+        mrr = 149;
+      } else {
+        mrr = 499;
+      }
+      
+      auditLogs.unshift({
+        timestamp: new Date().toISOString(),
+        user: currentUser.email,
+        action: "billing_upgrade",
+        desc: `Upgraded account subscription to ${plan} Plan`
+      });
+      
+      updateUI();
+      alert(`Stripe Mock Checkout Success: Workspace account upgraded to ${plan} ($${mrr}/mo)!`);
+      switchTab('dashboard');
+    }
+
+    function handleSignOut() {
+      currentUser = null;
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('auth-page').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

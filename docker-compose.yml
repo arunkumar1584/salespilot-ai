@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: salespilot-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: salespilot
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - salespilot-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: salespilot-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - salespilot-net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: salespilot-backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./backend:/code
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/salespilot
+      - REDIS_URL=redis://redis:6379/0
+      - SECRET_KEY=super-secret-production-key-salespilot-ai-2026
+      - GOOGLE_CLIENT_ID=
+      - GOOGLE_CLIENT_SECRET=
+      - STRIPE_API_KEY=
+      - STRIPE_WEBHOOK_SECRET=
+      - GEMINI_API_KEY=
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - salespilot-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: salespilot-frontend
+    ports:
+      - "3000:5173"
+    volumes:
+      - ./frontend:/code
+      - /code/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8000/api/v1
+    depends_on:
+      - backend
+    networks:
+      - salespilot-net
+
+volumes:
+  postgres_data:
+
+networks:
+  salespilot-net:
+    driver: bridge
